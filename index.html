@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Teena</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper: #F7F3E8;
+    --paper-2: #EFE7D4;
+    --ink: #232B3A;
+    --sage: #4A5D45;
+    --blush: #E8B4B8;
+    --terracotta: #C97064;
+    --gold: #C9A24B;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  body{
+    font-family:'Inter',sans-serif;
+    background:
+      radial-gradient(circle at 15% 10%, rgba(232,180,184,0.25), transparent 40%),
+      radial-gradient(circle at 85% 85%, rgba(74,93,69,0.12), transparent 45%),
+      var(--paper);
+    color: var(--ink);
+    min-height:100vh;
+    padding: 40px 20px 60px;
+  }
+
+  .wrap{ max-width: 480px; margin: 0 auto; }
+
+  .eyebrow{
+    text-align:center;
+    font-size:11px;
+    letter-spacing:.28em;
+    text-transform:uppercase;
+    color: var(--sage);
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+
+  h1{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    text-align:center;
+    font-size: clamp(28px, 6vw, 38px);
+    line-height: 1.15;
+    margin-bottom: 8px;
+  }
+  .to-name{ color: var(--terracotta); font-style: normal; }
+
+  .sub{
+    text-align:center;
+    color:#5b5748;
+    font-size:14px;
+    max-width: 340px;
+    margin: 0 auto 34px;
+    line-height:1.6;
+  }
+
+  .bouquet-scene{
+    position: relative;
+    width: 100%;
+    max-width: 300px;
+    margin: 0 auto 36px;
+    aspect-ratio: 1 / 1;
+  }
+  .bouquet-scene svg{ width:100%; height:100%; overflow: visible; }
+
+  .bouquet-group{
+    transform-origin: 145px 175px;
+    animation: offerBouquet 1.4s cubic-bezier(.3,.7,.2,1) forwards;
+  }
+  @keyframes offerBouquet{
+    0%{ transform: rotate(-18deg) translate(-10px, 8px); opacity: 0; }
+    100%{ transform: rotate(0deg) translate(0,0); opacity: 1; }
+  }
+
+  .stem-sway{
+    transform-origin: 140px 210px;
+    animation: sway 3.6s ease-in-out infinite;
+  }
+  @keyframes sway{
+    0%,100%{ transform: rotate(-1.5deg); }
+    50%{ transform: rotate(1.5deg); }
+  }
+
+  .speech-bubble{
+    position:absolute;
+    top: -6px;
+    right: -4px;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 10px 16px;
+    border-radius: 14px 14px 14px 3px;
+    font-family:'Fraunces',serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 14px;
+    max-width: 190px;
+    text-align: left;
+    opacity: 0;
+    animation: bubbleIn .7s ease forwards 1.3s;
+  }
+  @keyframes bubbleIn{
+    from{ opacity:0; transform: translateY(6px) scale(.9); }
+    to{ opacity:1; transform: translateY(0) scale(1); }
+  }
+
+  .section-label{
+    font-family:'Fraunces',serif;
+    font-style: italic;
+    font-size: 15px;
+    text-align:center;
+    color: var(--sage);
+    margin-bottom: 18px;
+  }
+
+  .options{
+    display:grid;
+    gap: 12px;
+    margin-bottom: 30px;
+  }
+  .option-card{
+    display:flex;
+    align-items:center;
+    gap: 14px;
+    background: #fff;
+    border: 1.5px solid #E4DBC5;
+    border-radius: 14px;
+    padding: 14px 16px;
+    cursor:pointer;
+    text-align:left;
+    transition: border-color .2s ease, transform .15s ease, box-shadow .2s ease;
+  }
+  .option-card:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px -10px rgba(35,43,58,0.25);
+  }
+  .option-card.selected{
+    border-color: var(--terracotta);
+    background: #FFF9F3;
+    box-shadow: 0 8px 20px -10px rgba(201,112,100,0.35);
+  }
+  .option-emoji{
+    font-size: 26px;
+    flex-shrink:0;
+    width: 44px; height:44px;
+    display:flex; align-items:center; justify-content:center;
+    background: var(--paper-2);
+    border-radius: 10px;
+  }
+  .option-text h3{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:15px;
+    margin-bottom:2px;
+  }
+  .option-text p{
+    font-size:12.5px;
+    color:#6b6656;
+    line-height:1.4;
+  }
+  .option-card input{ display:none; }
+
+  .ask-block{
+    text-align:center;
+    opacity: 0.4;
+    pointer-events: none;
+    transition: opacity .4s ease;
+  }
+  .ask-block.active{
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .ask-title{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size: clamp(22px, 5vw, 28px);
+    margin-bottom: 6px;
+  }
+  .ask-sub{
+    font-size: 13.5px;
+    color:#6b6656;
+    margin-bottom: 22px;
+    min-height: 18px;
+  }
+
+  .choices{
+    display:flex;
+    gap: 12px;
+    justify-content:center;
+    flex-wrap: wrap;
+  }
+  button{
+    font-family:'Inter',sans-serif;
+    border:none;
+    cursor:pointer;
+    border-radius: 999px;
+    font-size: 14.5px;
+    transition: transform .2s ease, opacity .2s ease, box-shadow .2s ease;
+  }
+  #yes-btn{
+    background: var(--ink);
+    color: var(--paper);
+    padding: 14px 30px;
+    font-weight: 600;
+    box-shadow: 0 10px 24px -10px rgba(35,43,58,0.5);
+  }
+  #yes-btn:hover{ transform: translateY(-2px) scale(1.03); }
+  #yes-btn:disabled{ opacity: 0.35; cursor: not-allowed; transform:none; }
+  #no-btn{
+    background: transparent;
+    color: #7a7563;
+    padding: 14px 22px;
+    border: 1.5px solid #DCD3BC;
+  }
+
+  #finale{ display:none; text-align:center; }
+  #finale.show{ display:block; }
+
+  .finale-bouquet{
+    width: 130px;
+    margin: 0 auto 18px;
+  }
+  .finale-bouquet svg{ width:100%; height:auto; }
+
+  .finale-title{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size: clamp(26px, 6vw, 34px);
+    color: var(--terracotta);
+    margin-bottom: 10px;
+    opacity: 0;
+    animation: fadeUp .8s ease forwards .2s;
+  }
+  .finale-sub{
+    font-size: 14.5px;
+    color:#5b5748;
+    max-width: 320px;
+    margin: 0 auto;
+    line-height: 1.6;
+    opacity: 0;
+    animation: fadeUp .8s ease forwards .5s;
+  }
+  .finale-plan{
+    display:inline-block;
+    margin-top: 18px;
+    padding: 10px 18px;
+    background: var(--paper-2);
+    border-radius: 12px;
+    font-size: 13px;
+    color: var(--sage);
+    font-weight: 500;
+    opacity: 0;
+    animation: fadeUp .8s ease forwards .8s;
+  }
+  @keyframes fadeUp{
+    from{ opacity:0; transform: translateY(12px); }
+    to{ opacity:1; transform: translateY(0); }
+  }
+
+  .petal-confetti{
+    position: fixed;
+    top: -20px;
+    z-index: 10;
+    pointer-events: none;
+    animation: fall linear forwards;
+  }
+  @keyframes fall{
+    to{ transform: translateY(112vh) rotate(300deg); opacity:0.2; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation: none !important; transition: none !important; }
+  }
+
+  button:focus-visible, .option-card:focus-within{
+    outline: 2px solid var(--terracotta);
+    outline-offset: 3px;
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <p class="eyebrow">a small proposal</p>
+  <h1>Hey <span class="to-name">Teena</span> —<br>got a minute?</h1>
+  <p class="sub">I've been meaning to ask you something. Figured I'd bring flowers, just in case.</p>
+
+  <div class="bouquet-scene">
+    <svg viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="130" cy="248" rx="70" ry="8" fill="#00000010"/>
+      <g>
+        <path d="M70 250 L74 170 Q74 148 96 144 L120 144 Q142 148 142 170 L146 250 Z" fill="var(--ink)"/>
+        <circle cx="108" cy="118" r="26" fill="#E4B896"/>
+        <path d="M84 112 Q82 90 108 88 Q134 90 132 112 Q130 98 108 98 Q86 98 84 112Z" fill="#3B2C22"/>
+        <path d="M98 126 Q108 132 118 126" stroke="#7a4b3a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <circle cx="99" cy="116" r="2" fill="#3B2C22"/>
+        <circle cx="117" cy="116" r="2" fill="#3B2C22"/>
+        <path d="M96 144 L108 156 L120 144" fill="none" stroke="var(--paper)" stroke-width="2"/>
+      </g>
+      <g class="bouquet-group">
+        <g class="stem-sway">
+          <path d="M145 210 Q150 190 152 168" stroke="var(--sage)" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M148 212 Q158 195 168 172" stroke="var(--sage)" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M142 212 Q140 192 134 170" stroke="var(--sage)" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M128 218 L162 218 L172 244 L118 244 Z" fill="var(--paper-2)" stroke="#D8CBA8" stroke-width="1.5"/>
+          <g transform="translate(152,166)"><circle r="10" fill="var(--blush)"/><circle r="4.5" fill="var(--gold)"/></g>
+          <g transform="translate(168,170)"><circle r="8" fill="var(--terracotta)"/><circle r="3.5" fill="var(--gold)"/></g>
+          <g transform="translate(134,168)"><circle r="8.5" fill="var(--blush)"/><circle r="3.5" fill="var(--gold)"/></g>
+          <g transform="translate(150,182)"><circle r="6.5" fill="var(--terracotta)"/></g>
+        </g>
+      </g>
+    </svg>
+    <div class="speech-bubble">for you 🌷</div>
+  </div>
+
+  <div class="ask-block active" id="ask-block">
+    <p class="ask-title">So — Teena, will you go out with me?</p>
+    <p class="ask-sub">however you answer, I'm glad I asked</p>
+    <div class="choices">
+      <button id="yes-btn">Yes, I'd love to</button>
+      <button id="no-btn">Not right now</button>
+    </div>
+  </div>
+
+  <div class="options-block" id="options-block" style="display:none;">
+    <p class="section-label">yay 🌷 — now pick where —</p>
+    <div class="options" id="options">
+      <label class="option-card" data-plan="A café date — good coffee, a corner table, and time to actually talk.">
+        <input type="radio" name="date-option">
+        <div class="option-emoji">☕</div>
+        <div class="option-text">
+          <h3>Café date</h3>
+          <p>Coffee, quiet corner, easy conversation</p>
+        </div>
+      </label>
+      <label class="option-card" data-plan="A movie date — something fun on the big screen, then arguing about it over snacks after.">
+        <input type="radio" name="date-option">
+        <div class="option-emoji">🎬</div>
+        <div class="option-text">
+          <h3>Movie date</h3>
+          <p>Big screen, shared popcorn, opinions after</p>
+        </div>
+      </label>
+      <label class="option-card" data-plan="An arcade date — a little friendly competition, bragging rights on the line.">
+        <input type="radio" name="date-option">
+        <div class="option-emoji">🕹️</div>
+        <div class="option-text">
+          <h3>Arcade date</h3>
+          <p>Games, snacks, and a rematch when I lose</p>
+        </div>
+      </label>
+    </div>
+  </div>
+
+  <div id="finale">
+    <div class="finale-bouquet">
+      <svg viewBox="0 0 140 120" xmlns="http://www.w3.org/2000/svg">
+        <path d="M55 100 Q60 75 62 50" stroke="var(--sage)" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M60 102 Q75 80 85 48" stroke="var(--sage)" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M50 102 Q48 78 40 50" stroke="var(--sage)" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M32 105 L82 105 L94 118 L20 118 Z" fill="var(--paper-2)" stroke="#D8CBA8" stroke-width="1.5"/>
+        <g transform="translate(62,46)"><circle r="14" fill="var(--blush)"/><circle r="6" fill="var(--gold)"/></g>
+        <g transform="translate(86,50)"><circle r="11" fill="var(--terracotta)"/><circle r="5" fill="var(--gold)"/></g>
+        <g transform="translate(40,52)"><circle r="12" fill="var(--blush)"/><circle r="5" fill="var(--gold)"/></g>
+        <g transform="translate(60,66)"><circle r="8" fill="var(--terracotta)"/></g>
+      </svg>
+    </div>
+    <p class="finale-title">She said yes 🌷</p>
+    <p class="finale-sub">You just made my whole week, Teena. I'll text you to lock in the day.</p>
+    <div class="finale-plan" id="finale-plan"></div>
+  </div>
+
+</div>
+
+<script>
+  const yesBtn = document.getElementById('yes-btn');
+  const noBtn = document.getElementById('no-btn');
+  const askBlock = document.getElementById('ask-block');
+  const optionsBlock = document.getElementById('options-block');
+  const options = document.querySelectorAll('.option-card');
+  let selectedPlan = null;
+
+  function sayYes(){
+    askBlock.style.display = 'none';
+    optionsBlock.style.display = 'block';
+    optionsBlock.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    launchConfetti();
+  }
+
+  yesBtn.addEventListener('click', sayYes);
+
+  options.forEach(card => {
+    card.addEventListener('click', () => {
+      options.forEach(c => c.classList.remove('selected'));
+      card.classList.add('selected');
+      card.querySelector('input').checked = true;
+      selectedPlan = card.dataset.plan;
+
+      setTimeout(() => {
+        document.querySelector('.wrap > .eyebrow').style.display = 'none';
+        document.querySelectorAll('.wrap > h1, .wrap > .sub, .bouquet-scene, #options-block').forEach(el => {
+          if(el) el.style.display = 'none';
+        });
+        const finale = document.getElementById('finale');
+        finale.classList.add('show');
+        document.getElementById('finale-plan').textContent = 'The plan: ' + selectedPlan;
+        finale.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        launchConfetti();
+      }, 350);
+    });
+  });
+
+  let noClicks = 0;
+  const softLines = ["Sure?", "Really sure?", "Okay, last ask...", "Shy now"];
+  noBtn.addEventListener('click', () => {
+    noClicks++;
+    if(noClicks <= softLines.length) noBtn.textContent = softLines[noClicks-1];
+    noBtn.style.opacity = Math.max(0.2, 1 - noClicks*0.2);
+    yesBtn.style.transform = `scale(${1 + noClicks*0.08})`;
+    if(noClicks >= softLines.length){ noBtn.disabled = true; noBtn.style.pointerEvents = 'none'; }
+  });
+
+  function launchConfetti(){
+    const emojis = ['🌸','💕','✨','🌷'];
+    for(let i=0;i<50;i++){
+      setTimeout(() => {
+        const c = document.createElement('div');
+        c.className = 'petal-confetti';
+        c.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+        c.style.left = Math.random()*100+'vw';
+        c.style.fontSize = (10 + Math.random()*16)+'px';
+        c.style.animationDuration = (3 + Math.random()*3)+'s';
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 7000);
+      }, i*50);
+    }
+  }
+</script>
+</body>
+</html>
